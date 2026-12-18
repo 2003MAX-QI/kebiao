@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="课间">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="课间：把大学课表放进口袋。从学校教务网站或文件导入一次，之后离线打开即可查看。">
+  <title>课间 · 大学课表</title>
+  <script>if (/(^|\.)deed\.page$/i.test(location.hostname)) document.documentElement.classList.add('host-deed');</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="7.2" y="12.2" width="3.1" height="2.7" rx=".8" fill="currentColor"/>
+      <rect x="12" y="12.2" width="3.1" height="2.7" rx=".8" fill="currentColor" opacity=".35"/>
+      <rect x="8.6" y="16.2" width="3.1" height="2.2" rx=".8" fill="currentColor" opacity=".35"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-import" viewBox="0 0 24 24">
+      <path d="M12 3.5v11.2M7.6 10.4 12 14.8l4.4-4.4M4.5 15.5v2.3a2.7 2.7 0 0 0 2.7 2.7h9.6a2.7 2.7 0 0 0 2.7-2.7v-2.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <path d="M12 14.5V3.8M7.8 7.8 12 3.6l4.2 4.2M7.5 10.5H6.2A1.7 1.7 0 0 0 4.5 12.2v6.1a1.7 1.7 0 0 0 1.7 1.7h11.6a1.7 1.7 0 0 0 1.7-1.7v-6.1a1.7 1.7 0 0 0-1.7-1.7h-1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M4 7h8M17 7h3M4 17h3M12 17h8M4 12h2M11 12h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="14.5" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="9.5" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="8.5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-left" viewBox="0 0 24 24">
+      <path d="m14.5 5.5-6.5 6.5 6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-right" viewBox="0 0 24 24">
+      <path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M7 3.5h6.8l2.9 3v12.8a1.7 1.7 0 0 1-1.7 1.7H7a1.7 1.7 0 0 1-1.7-1.7V5.2A1.7 1.7 0 0 1 7 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M13.5 3.8v3.3h3.2M8.5 12h5.5M8.5 15.5h5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M10 14a4.4 4.4 0 0 0 6.2.1l2.2-2.2a4.4 4.4 0 0 0-6.2-6.2L11 6.9M14 10a4.4 4.4 0 0 0-6.2-.1l-2.2 2.2a4.4 4.4 0 0 0 6.2 6.2l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4.5 7h15M9.3 7V4.7h5.4V7M7 7l.9 12.2a1.8 1.8 0 0 0 1.8 1.6h4.6a1.8 1.8 0 0 0 1.8-1.6L17 7M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="m14.6 5.2 4.2 4.2M5 19l1-4.2L16.8 4a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L9.2 18 5 19Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 7.2v5.2l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s6.6-5.4 6.6-11.1a6.6 6.6 0 1 0-13.2 0C5.4 15.6 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="12" cy="9.8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.2" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M5.6 19.4c.5-3.3 2.8-5.2 6.4-5.2s5.9 1.9 6.4 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3.2 19 6v5.5c0 4.3-2.7 7.8-7 9.3-4.3-1.5-7-5-7-9.3V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="m8.7 12 2.2 2.2 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path d="M3.5 7.2a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v8.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11M7.8 11.2 12 15.4l4.2-4.2M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path d="M8.2 6 4.5 9.7l3.7 3.7M4.8 9.7h9.1a5 5 0 0 1 5 5v2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2.8c.6 5.4 3.9 8.7 9.2 9.2-5.3.5-8.6 3.8-9.2 9.2-.6-5.4-3.9-8.7-9.2-9.2 5.3-.5 8.6-3.8 9.2-9.2Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#page">跳到主要内容</a>
+  <div id="app" class="app-shell">
+    <main id="page" class="page" tabindex="-1"></main>
+    <nav class="tabbar" aria-label="主导航">
+      <button class="tab-item is-active" type="button" data-action="switch-tab" data-tab="schedule" aria-current="page">
+        <span class="tab-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+        <span class="tab-label">课表</span>
+      </button>
+      <button class="tab-item" type="button" data-action="switch-tab" data-tab="today">
+        <span class="tab-icon"><svg class="icon"><use href="#i-sun"></use></svg></span>
+        <span class="tab-label">今日</span>
+      </button>
+      <button class="tab-item" type="button" data-action="switch-tab" data-tab="import">
+        <span class="tab-icon"><svg class="icon"><use href="#i-import"></use></svg></span>
+        <span class="tab-label">导入</span>
+      </button>
+      <button class="tab-item" type="button" data-action="switch-tab" data-tab="settings">
+        <span class="tab-icon"><svg class="icon"><use href="#i-settings"></use></svg></span>
+        <span class="tab-label">设置</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="sheet-root"></div>
+  <div id="busy-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <input id="import-file" type="file" hidden>
+  <input id="backup-file" type="file" accept=".json,application/json" hidden>
+
+  <noscript>
+    <div class="noscript">课间需要启用 JavaScript 才能查看和导入课表。</div>
+  </noscript>
+
+  <script src="js/xlsx.full.min.js" defer></script>
+  <script src="js/parsers.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
